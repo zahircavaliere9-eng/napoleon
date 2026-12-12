@@ -90,6 +90,17 @@ body.light .vig{display:none}
 .layer.dim i{background:radial-gradient(ellipse at center,rgba(0,0,0,.6),rgba(0,0,0,.93))}
 .layer.act{opacity:1}
 .layer.act img{animation:kb 11s ease-out forwards}
+.g3h{position:absolute;inset:0;z-index:0}
+.chap-s .num{z-index:1}.chap-s .chap{z-index:2}
+.chap-s .frame{display:none}
+.chap-s .fw{position:absolute;right:5vw;bottom:12vh;align-items:flex-end}
+.chap-s .plaque{text-align:right}.chap-s .plaque b{font-size:clamp(1.05rem,1.35vw,1.3rem);text-shadow:0 2px 12px #000}
+.chap-s h2.t,.chap-s .txt{text-shadow:0 2px 18px rgba(0,0,0,.85)}
+.chap-s .chap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+canvas.g3{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:3;opacity:0;transition:opacity .7s ease}
+canvas.g3.on{opacity:1}
+.stage canvas.g3{z-index:3}
+body.g3live .stage .layer:not(.obj) img{animation:none!important}
 .layer.alt.act img{animation-name:kb2}
 .layer.obj img{object-fit:contain;inset:19%;width:62%;height:62%;left:19%}
 .layer.obj i{display:none}
@@ -129,7 +140,7 @@ body.light .vig{display:none}
 .pcv{position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}
 .endbg{position:absolute;inset:-6%;z-index:7;background-size:cover;background-position:center;opacity:0;transition:opacity 2.4s ease}
 .endbg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(6,5,8,.55),rgba(6,5,8,.94) 80%)}
-.endpor{position:absolute;right:6vw;top:6vh;height:88vh;z-index:7;opacity:0;box-shadow:0 50px 120px -20px #000,0 0 0 1px rgba(216,178,90,.5),0 0 0 9px rgba(12,10,8,.9),0 0 0 10px rgba(216,178,90,.35);transform:translate3d(0,6vh,0) scale(.96)}
+.endpor{position:absolute;right:6vw;top:6vh;height:88vh;aspect-ratio:1600/1890;overflow:hidden;z-index:7;opacity:0;box-shadow:0 50px 120px -20px #000,0 0 0 1px rgba(216,178,90,.5),0 0 0 9px rgba(12,10,8,.9),0 0 0 10px rgba(216,178,90,.35);transform:translate3d(0,6vh,0) scale(.96)}
 .endc.s1~.endbg,.endc.s1~.endpor{opacity:1}
 .endc.s1~.endpor{animation:epIn 3.2s cubic-bezier(.16,.84,.24,1) forwards}
 @keyframes epIn{from{opacity:0;transform:translate3d(0,6vh,0) scale(.96)}to{opacity:1;transform:none}}
@@ -365,13 +376,13 @@ h+=`<section class="slide" id="s-cifras"><div class="vig"></div><div class="cif"
  <div class="stats" data-d="-14">${STATS.map((s,i)=>`<div class="st" style="--i:${i}"><div class="n gold" data-count="${s[0]}">0</div><div class="l">${s[1]}</div><div class="s">${s[2]}</div></div>`).join('')}</div></div></section>`;
 CH.forEach((c,ci)=>{
  const y=v=>`<span data-count="${v}" data-from="${v-60}">${v}</span>`,yrs=c.y[0]===c.y[1]?y(c.y[0]):y(c.y[0])+' — '+y(c.y[1]);
- h+=`<section class="slide chap-s" id="s-c${ci+1}" data-ch="${ci}"><div class="bg" data-d="22" style="background-image:url(${BLUR(c.p[0][0])})"></div><div class="vig"></div>
+ h+=`<section class="slide chap-s" id="s-c${ci+1}" data-ch="${ci}"><div class="bg" data-d="22" style="background-image:url(${BLUR(c.p[0][0])})"></div><div class="g3h"></div><div class="vig"></div>
  <div class="num" data-d="40"><span>${c.n}</span></div>
  <div class="chap"><div data-d="-10"><div class="lbl">CAPÍTULO ${c.n}</div><div class="yrs">${yrs}</div><h2 class="t">${split(c.t)}</h2><div class="rule"></div><div class="txt">${wordify(c.x)}</div></div>
  <div class="fw" data-d="-24" data-tilt><div class="frame"><div class="in">${c.p.map(p=>`<img class="pic" src="${A}fr/${p[0]}.webp" data-full="${IMG(p[0])}" alt="">`).join('')}<div class="glare"></div></div></div>
  <div class="plaque"><b></b><span></span></div>${c.p.length>1?`<div class="dots">${c.p.map(()=>'<i></i>').join('')}</div>`:''}</div></div></section>`;
 });
-h+=cine('s-final')+`<canvas class="pcv"></canvas><div class="endc"><h1>NAPOLEÓN</h1><h3>BONAPARTE</h3><div class="ln"></div><p>1769 — 1821</p><div class="q">“My enemies are many. My equals are none.”</div><div class="fin">Fin</div></div><div class="endbg" style="background-image:url(${BLUR('alpes')})"></div><img class="endpor" src="${IMG('alpes')}" alt=""><button class="skip">Saltar ▸</button></section>`;
+h+=cine('s-final')+`<canvas class="pcv"></canvas><div class="endc"><h1>NAPOLEÓN</h1><h3>BONAPARTE</h3><div class="ln"></div><p>1769 — 1821</p><div class="q">“My enemies are many. My equals are none.”</div><div class="fin">Fin</div></div><div class="endbg" style="background-image:url(${BLUR('alpes')})"></div><div class="endpor"><img src="${IMG('alpes')}" alt="" style="width:100%;height:100%;display:block"></div><button class="skip">Saltar ▸</button></section>`;
 $('#deck').innerHTML=h;
 $$('.gold-ch .ch').forEach(c=>c.classList.add('gold'));
 
@@ -425,7 +436,8 @@ function Cine(el,cfg){
   en.innerHTML=L[0].map(w=>`<span class="${cfg.big.includes(w[0])?'big':''}">${w[0]}</span>`).join('');es.textContent=L[1];es.classList.toggle('lit',!!L[1])}
  E.tick=()=>{if(!run)return;const t=aud.currentTime;
   let s=-1;cfg.scenes.forEach((x,i)=>{if(t>=x[0])s=i});
-  if(s!==sc){layers.forEach((l,i)=>l.classList.toggle('act',i===s));if(sc!==undefined&&sc>=0)flash('soft');sc=s}
+  if(s!==sc){layers.forEach((l,i)=>l.classList.toggle('act',i===s));if(sc!==undefined&&sc>=0)flash('soft');sc=s;
+   if(window.G3){const x=cfg.scenes[s];G3.cine(stage,x[1]&&!(x[2]||'').includes('obj')?x[1]:null,x[2]||'',s)}}
   let l=-1;cfg.lines.forEach((L,i)=>{if(t>=L[0][0][1]-.08)l=i});if(t>=cfg.titleAt||(cfg.hideCapAt&&t>=cfg.hideCapAt))l=-1;if(l!==ln)setLine(l);
   if(l>=0){const ws=cfg.lines[l][0];[...en.children].forEach((sp,i)=>sp.classList.toggle('lit',t>=ws[i][1]-.05))}
   while(hi<cfg.hits.length&&t>=cfg.hits[hi][0]){flash(cfg.hits[hi][1]);hi++}
@@ -464,7 +476,7 @@ function resetEnd(){endTimers.forEach(clearTimeout);endTimers=[];pOn=false;pcx.c
 function startOutro(){finalE.stop(true);finalE.aud.pause();resetEnd();slides[I_FINAL].classList.add('ended');outroE.start();amb(0,.1);
  const at=(ms,f)=>endTimers.push(setTimeout(f,ms));
  at(1900,()=>{buildParticles();pT0=performance.now();pOn=true});
- at(3700,()=>{endc.classList.add('s1');window.T3&&T3.title(true)});at(4600,()=>endc.classList.add('s2'));at(9000,()=>endc.classList.add('s3'));
+ at(3700,()=>{endc.classList.add('s1');window.T3&&T3.title(true);window.G3&&G3.end($('.endpor'),'alpes')});at(4600,()=>endc.classList.add('s2'));at(9000,()=>endc.classList.add('s3'));
  at(12600,()=>amb(.35,.16))}
 
 /* ================= crown ================= */
@@ -509,7 +521,7 @@ setInterval(()=>{if(!vCur)return;const t=vAud.currentTime;[...$('.en',vq).childr
 /* ================= galleries ================= */
 let galT;
 function gal(sl,k){const pics=$$('.pic',sl);if(!pics.length)return;const c=CH[+sl.dataset.ch],n=((k%pics.length)+pics.length)%pics.length,first=!sl._gInit;sl._g=n;sl._gInit=1;
- pics.forEach((p,i)=>p.classList.toggle('cur',i===n));$$('.dots i',sl).forEach((d,i)=>d.classList.toggle('on',i===n));
+ pics.forEach((p,i)=>p.classList.toggle('cur',i===n));if(window.G3&&cur===slides.indexOf(sl))G3.frame($('.g3h',sl),c.p[n][0],first);$$('.dots i',sl).forEach((d,i)=>d.classList.toggle('on',i===n));
  const pl=$('.plaque',sl),setP=()=>{$('b',pl).textContent=c.p[n][1];$('span',pl).textContent=c.p[n][2];pl.classList.remove('sw')};
  if(first)setP();else{pl.classList.add('sw');setTimeout(setP,450)}}
 function galRun(sl){clearInterval(galT);if($$('.pic',sl).length>1)galT=setInterval(()=>gal(sl,sl._g+1),7000)}
@@ -537,7 +549,7 @@ function enter(n){const sl=slides[n];document.body.classList.toggle('cin',CINE.h
   $('#tl').style.setProperty('--p',yp((c.y[0]+c.y[1])/2));$$('#tl .tk').forEach((t,i)=>t.classList.toggle('on',i===+sl.dataset.ch));
   setTimeout(()=>cur===n&&sfx('thump',.35),650);if(c.n==='V'||c.n==='VI')setTimeout(()=>cur===n&&sfx('cannon',.2),1100);voxStart(c.n)}
  else clearInterval(galT)}
-function leave(n){voxStop();if(n===I_INTRO)introE.stop();if(n===I_FINAL){finalE.stop();outroE.stop();resetEnd()}clearInterval(typT);clearTimeout(typD)}
+function leave(n){voxStop();window.G3&&G3.detach();if(n===I_INTRO)introE.stop();if(n===I_FINAL){finalE.stop();outroE.stop();resetEnd()}clearInterval(typT);clearTimeout(typD)}
 let busy=false;
 async function go(n,silent){if(n<0||n>=slides.length||n===cur||busy)return;busy=true;zoom(false);const fwd=n>cur,a=slides[cur],b=slides[n];
  await Promise.race([Promise.all($$('img',b).map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,400))]);
@@ -680,6 +692,69 @@ function loop(now){const t=(now-t0)/1000,dt=Math.min(.05,(now-last)/1000);last=n
  else if(loop.drawn){R.clear();loop.drawn=false}
  requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
+/* ============ G3: 2.5D depth paintings ============ */
+const VS=`uniform sampler2D dep;uniform float amp;varying vec2 vUv;varying float vD;
+void main(){vUv=uv;float d=texture2D(dep,uv).r;vD=d;vec3 p=position;p.z+=d*amp;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`;
+const FS=`uniform sampler2D map;uniform float op,dark,t,ex,side;uniform vec2 res;varying vec2 vUv;varying float vD;
+void main(){vec3 c=texture2D(map,vUv).rgb;
+ if(side>0.){vec2 q=gl_FragCoord.xy/res;c*=mix(.1,1.,smoothstep(.1,.78,q.x))*mix(.4,1.,smoothstep(0.,.32,q.y));}
+ float v=smoothstep(.85,.15,distance(vUv,vec2(.5,.52)));c*=mix(1.-dark,1.,v)*ex;
+ float band=vUv.x*.8+vUv.y*.45-mod(t*.11,2.6)+.55;float sw=smoothstep(.16,0.,abs(band))*(.08+.22*vD);
+ c+=vec3(1.,.82,.5)*sw*(1.-dark*.6);
+ c=mix(c,c*vec3(1.06,1.,.9),.5);
+ gl_FragColor=vec4(c,op);}`;
+const R2=new THREE.WebGLRenderer({antialias:false,alpha:true,powerPreference:'high-performance'});
+R2.setPixelRatio(Math.min(devicePixelRatio,1.25));R2.outputColorSpace=THREE.LinearSRGBColorSpace;R2.setClearColor(0x000000,0);
+const gcv=R2.domElement;gcv.className='g3';
+const gs=new THREE.Scene(),gcam=new THREE.PerspectiveCamera(35,1,.05,60);
+const TL=new THREE.TextureLoader(),tc={};
+const tex=u=>{if(!tc[u]){const t=TL.load(u,()=>{R2.initTexture(t)});t.colorSpace=THREE.NoColorSpace;t.generateMipmaps=false;t.minFilter=THREE.LinearFilter;tc[u]=t}return tc[u]};
+const pgeo=new THREE.PlaneGeometry(1,1,300,300);
+const IMGSZ={};
+function mkMesh(){const m=new THREE.Mesh(pgeo,new THREE.ShaderMaterial({uniforms:{map:{value:null},dep:{value:null},amp:{value:.3},op:{value:0},dark:{value:.3},t:{value:0},ex:{value:1},side:{value:0},res:{value:new THREE.Vector2(1,1)}},vertexShader:VS,fragmentShader:FS,transparent:true,depthWrite:false}));m.renderOrder=1;gs.add(m);return m}
+let mA=mkMesh(),mB=mkMesh();
+// 3D gold dust
+const dustN=420,dg=new THREE.BufferGeometry(),dp=new Float32Array(dustN*3),dv=new Float32Array(dustN);
+for(let i=0;i<dustN;i++){dp[i*3]=(Math.random()-.5)*2.6;dp[i*3+1]=(Math.random()-.5)*1.6;dp[i*3+2]=Math.random()*1.1+.05;dv[i]=.03+Math.random()*.08}
+dg.setAttribute('position',new THREE.BufferAttribute(dp,3));
+const sprC=document.createElement('canvas');sprC.width=sprC.height=64;{const g=sprC.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,240,200,1)');r.addColorStop(.25,'rgba(255,190,90,.7)');r.addColorStop(1,'rgba(255,140,30,0)');g.fillStyle=r;g.fillRect(0,0,64,64)}
+const dust=new THREE.Points(dg,new THREE.PointsMaterial({map:new THREE.CanvasTexture(sprC),size:.022,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.85,sizeAttenuation:true}));dust.renderOrder=3;gs.add(dust);
+let host=null,mode='',st={t0:0,mv:0,s:1,f0:0},gOn=false,gmx=0,gmy=0;
+addEventListener('mousemove',e=>{gmx=e.clientX/innerWidth*2-1;gmy=e.clientY/innerHeight*2-1},{passive:true});
+function attach(el,m){if(host!==el){host=el;el.appendChild(gcv)}mode=m;gsize();document.body.classList.add('g3live')}
+function gsize(){if(!host)return;const w=host.clientWidth||innerWidth,h=host.clientHeight||innerHeight;R2.setSize(w,h,false);const pr=R2.getPixelRatio();[mA,mB].forEach(m=>m.material.uniforms.res.value.set(w*pr,h*pr));gcam.aspect=w/h;gcam.updateProjectionMatrix()}
+addEventListener('resize',gsize);
+function fitMesh(m,u){const im=m.material.uniforms.map.value.image,ia=im&&im.width?im.width/im.height:1.5,ca=gcam.aspect;
+ const k=(mode!=='end'?1.16:1.12),s=Math.max(ca/ia,1)*k;m.scale.set(ia*s,s,1);m.material.uniforms.amp.value=(mode==='cine'?.2:.2)*Math.min(s,1.6);
+ const fy=m.userData.fy??.45,lim=Math.max(0,(s-1.1)/2);m.position.y=Math.max(-lim,Math.min(lim,(fy-.5)*s))}
+function show(full,dep,opt){const t=tex(full),d=tex(dep);const go=()=>{[mA,mB]=[mB,mA];const m=mB;
+  m.material.uniforms.map.value=t;m.material.uniforms.dep.value=d;m.material.uniforms.dark.value=opt.dark;m.material.uniforms.side.value=mode==='chap'?1:0;m.material.uniforms.op.value=opt.cut?1:0;m.position.z=.001;mA.position.z=0;mA.renderOrder=1;m.renderOrder=2;m.visible=true;
+  m.userData.fy=opt.fy;fitMesh(m);st={t0:performance.now(),mv:opt.mv,f0:performance.now()};gcv.classList.add('on');gOn=true};
+ if(t.image&&t.image.complete!==false&&t.image.width)go();else{const iv=setInterval(()=>{if(t.image&&t.image.width){clearInterval(iv);go()}},30)}}
+const MOVES=4,FOC={arcole:.26,consul:.2,alpes:.4,meissonier:.42,coronacion:.4,egipto:.45,piramides:.5,rusia:.45,austerlitz:.45,waterloo:.45,santaelena:.5,arco:.45,tumba:.5,teniente:.3,toulon:.35,rivoli:.4,nilo:.45,brumario:.4,trono:.22,codigo:.3,estudio:.28,austerlitz2:.4,entrevista:.4,borodino:.4,moscu:.4,fontainebleau:.3,adieux:.4,elba:.4};
+window.G3={
+ cine(stageEl,name,cls,i){attach(stageEl,'cine');dust.visible=true;if(!name){gcv.classList.remove('on');setTimeout(()=>{if(!gcv.classList.contains('on')){gOn=false;mA.material.uniforms.map.value=null;mB.material.uniforms.map.value=null}},700);return}
+  show(`assets/img/${name}.webp`,`assets/depth/${name}.webp`,{dark:cls.includes('dim')?.62:.32,mv:i%MOVES,fy:FOC[name]})},
+ frame(inEl,name,first){attach(inEl,'chap');dust.visible=true;show(`assets/img/${name}.webp`,`assets/depth/${name}.webp`,{dark:name==='codigo'?.6:.3,mv:(name.length)%MOVES,cut:false,fy:FOC[name]})},
+ end(el,name){attach(el,'end');dust.visible=false;show(`assets/img/${name}.webp`,`assets/depth/${name}.webp`,{dark:.08,mv:0})},
+ detach(){gcv.classList.remove('on');gOn=false;if(gcv.parentNode)gcv.parentNode.removeChild(gcv);host=null;document.body.classList.remove('g3live')},
+ preload(list){list.forEach(n=>{tex(`assets/img/${n}.webp`);tex(`assets/depth/${n}.webp`)})}};
+G3.preload(['teniente','toulon','rivoli','nilo','brumario','trono','codigo','estudio','austerlitz2','entrevista','borodino','moscu','fontainebleau','adieux','elba','arcole','piramides','egipto','rusia','austerlitz','meissonier','coronacion','waterloo','santaelena','arco','tumba','alpes']);
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+let gl0=performance.now(),cmx=0,cmy=0;
+function g3loop(now){requestAnimationFrame(g3loop);if(!gOn||!host)return;const dt=Math.min(.05,(now-gl0)/1000);gl0=now;
+ const f=Math.min(1,(now-st.f0)/900);mB.material.uniforms.op.value=Math.max(mB.material.uniforms.op.value,f);mA.material.uniforms.op.value=1-f*.0;mA.visible=f<1&&!!mA.material.uniforms.map.value;
+ const T=(now-st.t0)/1000,k=Math.min(1,T/(mode==='cine'?9:12)),e=ease(k);
+ cmx+=(gmx-cmx)*Math.min(1,dt*2.5);cmy+=(gmy-cmy)*Math.min(1,dt*2.5);
+ const mm=mode==='chap'?.09:.07;let x=0,y=0,z=1.6;
+ if(st.mv===0){z=1.62-.16*e}else if(st.mv===1){x=-.12+.24*e;z=1.56}else if(st.mv===2){y=-.07+.14*e;z=1.58-.08*e}else{x=.1-.2*e;y=.03;z=1.55-.1*e}
+ if(mode==='end'){z=1.62-.18*e}
+ gcam.position.set(x+cmx*mm,y-cmy*mm*.7,z);gcam.lookAt(x*.35,y*.35,0);
+ const tt=now/1000;for(const m of[mA,mB])m.material.uniforms.t.value=tt;
+ if(dust.visible){const a=dg.attributes.position.array;for(let i=0;i<dustN;i++){a[i*3+1]+=dv[i]*dt;a[i*3]+=Math.sin(tt*.6+i)*.0006;if(a[i*3+1]>.85)a[i*3+1]=-.85}dg.attributes.position.needsUpdate=true}
+ R2.render(gs,gcam)}
+requestAnimationFrame(g3loop);
+
 window.T3={mono(on){if(on)fit(N,document.querySelector('.mono'));N.userData.to=on?1:0},title(on){if(on){fit(T,document.querySelector('.endc h1'));tIn=performance.now()}else T.userData.o=0;T.userData.to=on?1:0}};
 document.body.classList.add('t3');
 if(cur===0)T3.mono(true);
